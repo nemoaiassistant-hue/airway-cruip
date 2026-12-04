@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Airway Clinic — Cruip sample</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ind:#4f46e5;--cyan:#06b6d4;--ink:#0f172a;--mut:#64748b;--bg:#ffffff;--soft:#f8fafc}
+*{margin:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+a{text-decoration:none;color:inherit}
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.brand .mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--ind),var(--cyan));display:grid;place-items:center;color:#fff;font-weight:800}
+.nav-links{display:flex;gap:30px;font-size:14px;color:var(--mut);font-weight:500}
+.nav-links a:hover{color:var(--ink)}
+.btn{display:inline-block;font-weight:600;font-size:14px;padding:11px 22px;border-radius:10px;transition:.2s}
+.btn-p{background:linear-gradient(135deg,var(--ind),var(--cyan));color:#fff;box-shadow:0 8px 20px -8px rgba(79,70,229,.5)}
+.btn-p:hover{transform:translateY(-1px);box-shadow:0 12px 26px -8px rgba(79,70,229,.6)}
+.btn-g{border:1px solid #e2e8f0;color:var(--ink)}.btn-g:hover{background:var(--soft)}
+/* hero */
+.hero{position:relative;text-align:center;padding:90px 0 80px;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:900px;height:600px;background:radial-gradient(closest-side,rgba(79,70,229,.16),rgba(6,182,212,.10),transparent);z-index:-1}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ind);background:#eef2ff;border:1px solid #e0e7ff;padding:6px 14px;border-radius:999px;margin-bottom:26px}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan)}
+h1{font-size:clamp(38px,6vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1.05;max-width:820px;margin:0 auto}
+h1 .grad{background:linear-gradient(135deg,var(--ind),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:24px auto 0;color:var(--mut);font-size:18px;max-width:560px;line-height:1.6}
+.hero .actions{margin-top:36px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.stats{margin-top:64px;display:flex;gap:50px;justify-content:center;flex-wrap:wrap}
+.stat .n{font-size:34px;font-weight:800;background:linear-gradient(135deg,var(--ind),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .l{font-size:13px;color:var(--mut);margin-top:4px}
+section{padding:80px 0}
+.soft{background:var(--soft)}
+.head{text-align:center;max-width:620px;margin:0 auto 56px}
+.head .kick{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ind);margin-bottom:14px}
+.head h2{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.02em}
+.head p{margin-top:14px;color:var(--mut);font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.fcard{background:#fff;border:1px solid #eef0f4;border-radius:16px;padding:30px;transition:.25s;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.fcard:hover{transform:translateY(-4px);box-shadow:0 20px 40px -20px rgba(15,23,42,.18);border-color:#e0e7ff}
+.fcard .ic{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#eef2ff,#cffafe);display:grid;place-items:center;font-size:20px;margin-bottom:18px}
+.fcard h3{font-size:18px;font-weight:700;margin-bottom:8px}.fcard p{color:var(--mut);font-size:14px;line-height:1.6}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;max-width:820px;margin:0 auto}
+.tcard{background:#fff;border:1px solid #eef0f4;border-radius:16px;padding:30px;text-align:center}
+.tcard .av{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,var(--ind),var(--cyan));color:#fff;font-weight:800;font-size:24px;display:grid;place-items:center;margin:0 auto 18px}
+.tcard h3{font-size:19px;font-weight:700}.tcard .role{color:var(--ind);font-size:13px;font-weight:600;margin:5px 0 12px}.tcard p{color:var(--mut);font-size:14px;line-height:1.6}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;max-width:760px;margin:0 auto}
+.plan{border:1px solid #eef0f4;border-radius:18px;padding:36px;background:#fff;position:relative}
+.plan.feat{border:2px solid var(--ind);box-shadow:0 24px 50px -24px rgba(79,70,229,.4)}
+.plan .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--ind),var(--cyan));color:#fff;font-size:12px;font-weight:700;padding:5px 14px;border-radius:999px}
+.plan .name{font-size:15px;font-weight:600;color:var(--mut)}.plan .amt{font-size:44px;font-weight:800;margin:12px 0}.plan .amt small{font-size:17px;font-weight:600;color:var(--mut)}
+.plan ul{list-style:none;margin:20px 0 28px}.plan li{font-size:14px;color:var(--mut);padding:7px 0;display:flex;gap:10px}.plan li::before{content:'✓';color:var(--cyan);font-weight:700}
+.plan .btn{width:100%;text-align:center}
+.cta-band{background:linear-gradient(135deg,var(--ind),var(--cyan));border-radius:24px;padding:64px 40px;text-align:center;color:#fff}
+.cta-band h2{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.02em}.cta-band p{margin:16px auto 30px;max-width:460px;opacity:.9;font-size:16px}
+.cta-band .btn{background:#fff;color:var(--ind)}
+footer{padding:40px 0;text-align:center;color:var(--mut);font-size:13px;border-top:1px solid #eef0f4}
+@media(max-width:640px){.nav-links{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <div class="brand"><span class="mark">A</span> Airway Clinic</div>
+  <div class="nav-links"><a href="#care">Care</a><a href="#team">Team</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></div>
+  <a class="btn btn-p" href="#contact">Book consultation</a>
+</nav>
+<div class="hero">
+  <div class="pill"><span class="dot"></span> Airway dentistry · Sweden</div>
+  <h1>Better breathing begins with <span class="grad">better care.</span></h1>
+  <p>Airway Clinic treats the root causes of poor breathing, sleep and facial development — combining orthodontic growth guidance with myofunctional therapy.</p>
+  <div class="actions"><a class="btn btn-p" href="#contact">Start your assessment</a><a class="btn btn-g" href="#care">See how we help</a></div>
+  <div class="stats">
+    <div class="stat"><div class="n">6</div><div class="l">Specialties</div></div>
+    <div class="stat"><div class="n">5.0★</div><div class="l">Google rating</div></div>
+    <div class="stat"><div class="n">All ages</div><div class="l">Children & adults</div></div>
+  </div>
+</div>
+</div>
+<section class="soft" id="care">
+  <div class="wrap">
+    <div class="head"><div class="kick">What we treat</div><h2>Comprehensive airway care</h2><p>Six connected disciplines, one whole-body approach to breathing and health.</p></div>
+    <div class="grid">
+      <div class="fcard"><div class="ic">🌱</div><h3>Growth Guidance</h3><p>Early intervention to guide jaw and facial development in children.</p></div>
+      <div class="fcard"><div class="ic">👅</div><h3>Myofunctional Therapy</h3><p>Retraining breathing, tongue posture and swallow patterns.</p></div>
+      <div class="fcard"><div class="ic">😴</div><h3>Airway & Sleep</h3><p>Optimising breathing and sleep quality for all ages.</p></div>
+      <div class="fcard"><div class="ic">🦴</div><h3>ALF Therapy</h3><p>Advanced lightwire functionals for gentle cranial alignment.</p></div>
+      <div class="fcard"><div class="ic">⚙️</div><h3>JFO</h3><p>Jaw function orthopedics to restore balanced movement.</p></div>
+      <div class="fcard"><div class="ic">💆</div><h3>TMJ Care</h3><p>Relief for jaw joint tension, clicking and pain.</p></div>
+    </div>
+  </div>
+</section>
+<section id="team">
+  <div class="wrap">
+    <div class="head"><div class="kick">Your team</div><h2>Expert, personal care</h2></div>
+    <div class="team">
+      <div class="tcard"><div class="av">SH</div><h3>Dr. Sia Hakimmaani</h3><div class="role">Lead Clinician</div><p>Airway-focused dentist leading every treatment plan with a whole-body view of health.</p></div>
+      <div class="tcard"><div class="av">JG</div><h3>Jessica Gorlee</h3><div class="role">OMFT Therapist</div><p>Orofacial myofunctional therapist guiding patients through lasting muscle retraining.</p></div>
+    </div>
+  </div>
+</section>
+<section class="soft" id="pricing">
+  <div class="wrap">
+    <div class="head"><div class="kick">Pricing</div><h2>Myofunctional therapy programmes</h2><p>Transparent, all-inclusive programmes tailored to age.</p></div>
+    <div class="price">
+      <div class="plan"><div class="name">Child programme</div><div class="amt">25,000 <small>SEK</small></div><ul><li>Guided therapy for growing patients</li><li>Parent support included</li><li>Progress tracking</li></ul><a class="btn btn-g" href="#contact">Choose child</a></div>
+      <div class="plan feat"><div class="badge">Most complete</div><div class="name">Adult programme</div><div class="amt">35,000 <small>SEK</small></div><ul><li>Comprehensive muscle retraining</li><li>Lasting breathing & sleep gains</li><li>Personalised plan</li></ul><a class="btn btn-p" href="#contact">Choose adult</a></div>
+    </div>
+  </div>
+</section>
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-band"><h2>Ready to breathe easier?</h2><p>Begin with a consultation. We'll assess your airway and map a personalised plan.</p><a class="btn" href="https://airwayclinic.se">Book at airwayclinic.se</a></div>
+  </div>
+</section>
+<footer>Airway Clinic · airwayclinic.se · Airway dentistry, Sweden · Design sample by Cloud Hak · Cruip</footer>
+</body>
+</html>
